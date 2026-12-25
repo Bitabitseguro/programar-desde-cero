@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' blob:; worker-src blob:; style-src 'self' 'unsafe-inline'; img-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none';">
+<title>Programar desde cero: practicá en tu navegador, sin instalar nada</title>
+<meta name="description" content="Ejercicios interactivos y gratis para aprender a programar desde cero: variables, if, =, == y ===, for, funciones, SQL, Git y cómo comprobar el código que escribe la IA.">
+<link rel="canonical" href="https://bitabitseguro.github.io/programar-desde-cero/"><link rel="icon" href="img/bit.png"><meta name="theme-color" content="#2a1a2e">
+<meta property="og:title" content="Programar desde cero: practicá en tu navegador"><meta property="og:description" content="Escribí código, rompé una página de práctica y recuperá un archivo con Git, sin instalar nada."><meta property="og:image" content="https://bitabitseguro.github.io/programar-desde-cero/img/portada.jpg"><meta property="og:url" content="https://bitabitseguro.github.io/programar-desde-cero/"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="estilo.css"><script>document.documentElement.className="js"</script></head><body>
+<a class="salto" href="#contenido">Ir a los ejercicios</a>
+<div class="libro">
+<header><div><h1>Programar desde cero, practicando</h1>
+<p>Escribí código, equivocate y arreglalo aquí mismo. No hay que instalar nada ni crear una cuenta.</p>
+<div class="avance"><progress id="barra" max="16" value="0" aria-labelledby="cuenta"></progress><span id="cuenta">0 de 16 ejercicios</span></div></div>
+<img src="img/portada.jpg" width="680" height="383" alt="Bit, un robot con forma de escudo y boina roja, camina junto a cinco banderas: leer, pedir, comprobar, bases y real"></header>
+<nav aria-label="Temas"><a href="#inicio" data-tema="inicio">Las bases</a><a href="#leer" data-tema="leer">1 Leer</a><a href="#pedir" data-tema="pedir">2 Pedir</a><a href="#comprobar" data-tema="comprobar">3 Comprobar</a><a href="#herramientas" data-tema="bases">4 Herramientas</a><a href="#real" data-tema="real">5 Algo real</a><a href="#mes" data-tema="mes">¿Vale la pena?</a></nav>
+<main id="contenido">
+
+<section class="hoja" id="inicio" data-tema="inicio"><h2>¿Qué es programar?</h2>
+<p class="entrada">Es darle instrucciones a un computador, en orden, para que resuelva algo.</p>
+<p>El computador no adivina: hace lo que le escribís, tal cual. Casi todo programa <b>recibe</b> algo, lo <b>trabaja</b> y <b>entrega</b> un resultado.</p>
+<div class="ej" data-ej="receta"><h3>Ordená tu primer programa</h3><div>
+<p>Queremos un café caliente. Mové los pasos con las flechas y ejecutá el programa.</p>
+<ol class="pasos" id="cafe"></ol><button class="p" id="cafe-va">Ejecutar</button><div class="res" role="status"></div></div></div>
+<h3>¿Y qué es un lenguaje de programación?</h3>
+<p>Por dentro, la máquina solo trabaja con ceros y unos. Un lenguaje te da palabras y reglas que vos entendés, y otro programa se las traduce. Hay muchos porque cada uno nació para algo distinto, pero las ideas se repiten.</p>
+<div class="tabla"><table><tr><th>Lenguaje</th><th>Para mostrar «hola»</th><th>Se usa mucho en</th></tr><tr><td>JavaScript</td><td><code>console.log("hola")</code></td><td>Páginas web</td></tr><tr><td>Python</td><td><code>print("hola")</code></td><td>Datos y tareas automáticas</td></tr></table></div>
+<p>Aquí practicamos con JavaScript, porque tu navegador ya lo entiende.</p>
+<div class="sigue"><a class="boton p" href="#leer">Seguir: leer código</a></div></section>
+
+<section class="hoja" id="leer" data-tema="leer"><h2>1. Leer código</h2>
+<p class="entrada">Para empezar bastan cuatro piezas: el dato, la condición, la repetición y la función.</p>
+<h3>El dato</h3>
+<p>Es cualquier información que el programa usa. El texto va entre comillas, el número va sin comillas, y hay uno que solo vale <code>true</code> o <code>false</code>. Para usarlo más adelante se guarda en una <b>variable</b>, que es una caja con nombre: <code>const</code> si no va a recibir otro dato, <code>let</code> si va a cambiar.</p>
+<div class="ej" data-ej="comillas"><h3>¿Suma o pega?</h3><div>
+<p>Ponele o quitale las comillas a cada diez. Conseguí que el resultado sea <code>"1010"</code>.</p>
+<div class="fila"><button id="c-a" aria-pressed="false">Comillas al primero</button><button id="c-b" aria-pressed="false">Comillas al segundo</button></div>
+<div class="grande" id="c-ver" aria-live="polite"></div><div class="res" role="status"></div></div></div>
+<h3>La condición</h3>
+<p>Es una pregunta que se responde con sí o no, y de eso depende qué hace el programa. La pregunta va entre paréntesis después de <code>if</code>. Lo que hay que hacer va entre llaves, y <code>else</code> es el «si no».</p>
+<div class="tabla"><table><tr><th>Signo</th><th>Qué hace</th><th>Ejemplo</th></tr><tr><td><code>=</code></td><td><b>Asigna:</b> guarda un dato. No pregunta nada.</td><td><code>hora = "10:00"</code></td></tr><tr><td><code>==</code></td><td><b>Compara de forma débil:</b> si los tipos son distintos, convierte antes de comparar.</td><td><code>10 == "10"</code> da <code>true</code></td></tr><tr><td><code>===</code></td><td><b>Compara de forma estricta:</b> mira el valor y también el tipo.</td><td><code>10 === "10"</code> da <code>false</code></td></tr></table></div>
+<div class="ej" data-ej="iguales"><h3>¿Verdadero o falso?</h3><div>
+<p>Adiviná qué responde JavaScript. Son seis.</p><div class="grande" id="q-ver"></div>
+<div class="fila"><button data-r="true">true</button><button data-r="false">false</button></div><div class="res" role="status"></div></div></div>
+<div class="ej" data-ej="arregla"><h3>Encontrá el error del <code>if</code></h3><div>
+<p>Esta función debe decir si la hora es las diez. Ahora dice que sí a cualquier hora. Arreglala cambiando un solo signo.</p>
+<div class="editor"></div></div></div>
+<h3>La repetición</h3>
+<p>Es hacer lo mismo varias veces, escribiéndolo una sola. <code>for</code> toma una lista, que son varios datos en orden, y da una vuelta por cada uno.</p>
+<div class="ej" data-ej="vueltas"><h3>Ejecutá el código renglón por renglón</h3><div>
+<p>Marcá las horas ocupadas, adiviná qué va a devolver la función y avanzá paso a paso. El signo <code>!</code> quiere decir «no».</p>
+<fieldset class="fila" style="border:0;padding:0"><legend><b>Horas ocupadas</b></legend><label><input type="checkbox" value="9:00"> 9:00</label><label><input type="checkbox" value="10:00" checked> 10:00</label><label><input type="checkbox" value="11:00"> 11:00</label></fieldset>
+<div class="fila"><label for="v-n">Creo que devuelve</label><input type="number" id="v-n" min="0" max="3" style="width:90px"><button class="p" id="v-va">Siguiente renglón</button><button id="v-otra">Empezar de nuevo</button></div>
+<div class="dos"><pre id="v-cod"></pre><div><div class="cajas" id="v-horas"></div><div class="cajas" id="v-cuenta"></div></div></div><div class="res" role="status"></div></div></div>
+<div class="ej" data-ej="suma"><h3>¿Por qué diez más veinte da 1020?</h3><div>
+<p>La función debe sumar los gastos, pero los pega. Pista: mirá con qué tipo de dato empieza la caja.</p><div class="editor"></div></div></div>
+<h3>La función</h3>
+<p>Son varios pasos guardados con un nombre, para usarlos cuando querás. Entre los paréntesis le das datos, y después de <code>return</code> va lo que devuelve. Cuando el código llega ahí, la función termina.</p>
+<div class="ej" data-ej="escribe"><h3>Escribí tu primera función</h3><div>
+<p>Completá <code>estaLibre</code>: recibe una hora y la lista de turnos ocupados. Devuelve <code>false</code> si la hora está en la lista y <code>true</code> si no está.</p><div class="editor"></div></div></div>
+<div class="sigue"><a class="boton p" href="#pedir">Seguir: pedir bien</a></div></section>
+
+<section class="hoja" id="pedir" data-tema="pedir"><h2>2. Pedirle bien a la IA</h2>
+<p class="entrada">Lo que no nombrás, la IA lo decide por vos.</p>
+<div class="ej" data-ej="pedido"><h3>Armá tu pedido con cuatro preguntas</h3><div>
+<p>Pensá en algo pequeño que te sirva. Si no se te ocurre nada, mirá el ejemplo y cambialo.</p>
+<div id="p-campos"></div><div class="fila"><button id="p-ej">Ver un ejemplo</button><button class="p" data-copia="p-sale">Copiar el pedido</button></div>
+<pre id="p-sale" tabindex="0"></pre><div class="res" role="status"></div></div></div>
+<div class="ej" data-ej="reporte"><h3>Contale bien un error</h3><div>
+<p>«No funciona» no da pistas. Con estas tres partes, el error se ve mucho más rápido.</p>
+<div id="r-campos"></div><div class="fila"><button id="r-ej">Ver un ejemplo</button><button class="p" data-copia="r-sale">Copiar el mensaje</button></div>
+<pre id="r-sale" tabindex="0"></pre><div class="res" role="status"></div></div></div>
+<p><b>Un cambio a la vez.</b> Si pedís cinco juntos y algo se daña, no sabés cuál fue. Y no pongás contraseñas ni datos de otras personas en un pedido.</p>
+<div class="sigue"><a class="boton p" href="#comprobar">Seguir: comprobar</a></div></section>
+
+<section class="hoja" id="comprobar" data-tema="comprobar"><h2>3. Comprobar</h2>
+<p class="entrada">Una página puede verse perfecta y estar mal. Tratá de romper esta.</p>
+<div class="ej" data-ej="rompe"><h3>Cuatro pruebas a Patitas</h3><div>
+<p>Es una página de práctica de una veterinaria inventada. Hacé cada prueba y marcá qué pasó.</p>
+<div class="fila"><button id="x-mala" aria-pressed="true">Versión de la IA</button><button id="x-buena" aria-pressed="false">Versión arreglada</button></div>
+<div class="dos"><iframe id="x-marco" sandbox="allow-scripts" title="Página de práctica: turnos de Patitas"></iframe><div id="x-pruebas"></div></div>
+<div class="res" role="status"></div>
+<div id="x-arreglo" hidden><h4>Cómo se arregla</h4><p>Así avisa si falta el nombre y rechaza un turno repetido:</p><pre>if (nombre === "") {
+  avisar("Falta el nombre");
+  return;
+}
+if (ocupados.includes(hora)) {
+  avisar("Esa hora ya está ocupada");
+  return;
+}</pre><p>Y así muestra la opinión como texto, sin obedecerla:</p><pre>p.innerHTML = opinion;    // mal: obedece las etiquetas
+p.textContent = opinion;  // bien: las muestra</pre><p>Abrí la versión arreglada y repetí las cuatro pruebas.</p></div></div></div>
+<p>¿Por qué importa? Si una página obedece lo que alguien escribe en una opinión, un extraño podría cambiar lo que ven los demás o usar su cuenta. La negrita es una prueba inofensiva. <b>Probá solo páginas tuyas o con permiso.</b></p>
+<div class="sigue"><a class="boton p" href="#herramientas">Seguir: las herramientas</a></div></section>
+
+<section class="hoja" id="herramientas" data-tema="bases"><h2>4. Las herramientas</h2>
+<p class="entrada">Aprendé lo justo para tu primer proyecto, y crecé desde ahí.</p>
+<h3>SQL: preguntarle a una base de datos</h3>
+<p>Pensala como una planilla: cada fila es un turno y cada columna es un dato. <code>SELECT</code> elige columnas, <code>FROM</code> dice de qué tabla, <code>WHERE</code> pone la condición y <code>ORDER BY</code> ordena.</p>
+<div class="ej" data-ej="sql"><h3>¿A qué mascota atienden primero el martes?</h3><div>
+<div class="fila"><label>SELECT <select id="s-col"><option value="*">* (todas)</option><option value="hora, mascota">hora, mascota</option><option value="mascota">mascota</option></select></label><label>WHERE dia = <select id="s-dia"><option value="">(sin condición)</option><option>lunes</option><option>martes</option><option>jueves</option></select></label><label>ORDER BY <select id="s-ord"><option value="">(sin orden)</option><option>hora</option><option>mascota</option></select></label></div>
+<pre id="s-ver"></pre><div class="tabla" id="s-tabla"></div>
+<div class="fila"><span>La primera del martes es</span><button data-m="Luna">Luna</button><button data-m="Kiwi">Kiwi</button><button data-m="Rocky">Rocky</button><button data-m="Milo">Milo</button></div><div class="res" role="status"></div></div></div>
+<h3>La web: pedir y responder</h3>
+<p>Tu navegador pide cada parte de una página y un servidor responde con un número. Lo ves en F12, pestaña Red.</p>
+<div class="ej" data-ej="web"><h3>¿Qué número responde?</h3><div><p id="w-ver" class="entrada"></p><div class="fila"><button data-w="200">200</button><button data-w="404">404</button><button data-w="500">500</button></div><div class="res" role="status"></div></div></div>
+<h3>Git: el álbum de fotos de tu proyecto</h3>
+<p>Cada foto guarda cómo estaban los archivos, y podés volver a cualquiera. Esta terminal es un simulador: nada de lo que escribás toca tu equipo.</p>
+<div class="ej" data-ej="git"><h3>Dañá el archivo y recuperalo</h3><div><div class="dos">
+<div class="term"><output id="g-sale" aria-live="polite" tabindex="0"></output><form id="g-form"><label for="g-in">$</label><input type="text" id="g-in" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="git init"><button>Enter</button></form></div>
+<div><ol class="metas" id="g-metas"><li>Empezá el álbum: <code>git init</code></li><li>Elegí qué sale en la foto: <code>git add .</code></li><li>Tomá la foto: <code>git commit -m "Funciona"</code></li><li>Borrá lo que tiene el archivo, con el botón</li><li>Preguntá qué cambió: <code>git status</code></li><li>Recuperalo: <code>git restore index.html</code></li></ol>
+<p><b>index.html</b></p><pre id="g-arch"></pre><div class="fila"><button id="g-borra">Borrar lo que tiene</button><button id="g-otra">Empezar de nuevo</button></div></div></div><div class="res" role="status"></div></div></div>
+<p>Para usarlo de verdad, instalalo desde <a href="https://git-scm.com/downloads">su página oficial</a>. Practicá primero en una carpeta que no te importe perder.</p>
+<div class="sigue"><a class="boton p" href="#real">Seguir: algo real</a></div></section>
+
+<section class="hoja" id="real" data-tema="real"><h2>5. Algo real</h2>
+<p class="entrada">Una cosa que funciona y que otra persona usa vale más que diez a medias.</p>
+<div class="ej" data-ej="contalo"><h3>Contá tu proyecto en tres frases</h3><div>
+<p>Van en la portada de tu proyecto, el archivo README. Muestran cómo pensás, y eso no lo hace la IA por vos.</p>
+<div id="k-campos"></div><div class="fila"><button id="k-ej">Ver un ejemplo</button><button class="p" data-copia="k-sale">Copiar</button></div><pre id="k-sale" tabindex="0"></pre><div class="res" role="status"></div></div></div>
+<div class="ej" data-ej="pasos"><h3>Tu primer proyecto, en cinco pasos</h3><div><ul class="lista" data-lista="pasos">
+<li><label><input type="checkbox">Le pregunté a alguien qué hace a mano todas las semanas.</label></li><li><label><input type="checkbox">Lo achiqué hasta que cupo en una frase.</label></li><li><label><input type="checkbox">Lo publiqué con datos inventados, sin contraseñas.</label></li><li><label><input type="checkbox">Una persona lo usó sin que yo le explicara nada, y anoté dónde se detuvo.</label></li><li><label><input type="checkbox">Lo conté en tres frases en la portada.</label></li></ul>
+<p>Para publicarlo gratis podés usar <a href="https://docs.github.com/es/pages/getting-started-with-github-pages/creating-a-github-pages-site">GitHub Pages</a>. Esta página está publicada ahí.</p></div></div>
+<div class="sigue"><a class="boton p" href="#mes">Seguir: ¿vale la pena?</a></div></section>
+
+<section class="hoja" id="mes" data-tema="mes"><h2>¿Vale la pena aprender en 2027?</h2>
+<p class="entrada">Si buscás plata rápida, no es buen momento. Si te gusta resolver problemas, creemos que sí.</p>
+<div class="dato"><b>−7 %</b><span>de empleo proyectado de 2025 a 2035 para <a href="https://www.bls.gov/ooh/computer-and-information-technology/computer-programmers.htm">quienes sobre todo escriben y prueban código</a>.</span><b>+10 %</b><span>en el mismo período para <a href="https://www.bls.gov/ooh/computer-and-information-technology/software-developers.htm">quienes diseñan programas y revisan su calidad</a>.</span><b>4,5 %</b><span>de las ofertas de software en Indeed <a href="https://www.hiringlab.org/2026/07/23/the-labor-market-is-tilting-toward-seniority/">eran para empezar</a>, a comienzos de 2026.</span></div>
+<p>Los tres datos son de Estados Unidos. Los dos primeros son proyecciones oficiales, no promesas, y en tu país puede ser distinto. Nuestra lectura: teclear código vale menos, decidir qué construir y comprobarlo vale más, y entrar cuesta.</p>
+<p>Programar también sirve sin trabajar de eso: para tu tienda, tu consulta o tu salón de clases.</p>
+<div class="ej" data-ej="mes"><h3>Probalo un mes, media hora al día</h3><div><ul class="lista" data-lista="mes">
+<li><label><input type="checkbox"><span><b>Semana 1.</b> Leé: hacé los ejercicios de «Leer» y explicale una función en voz alta a alguien.</span></label></li><li><label><input type="checkbox"><span><b>Semana 2.</b> Pedí: armá un pedido y conseguí que la IA te haga una página pequeña.</span></label></li><li><label><input type="checkbox"><span><b>Semana 3.</b> Comprobá: hacele las cuatro pruebas, arreglala y guardá cada versión con Git.</span></label></li><li><label><input type="checkbox"><span><b>Semana 4.</b> Publicala y dásela a una persona para que la use.</span></label></li></ul>
+<p>Al final, preguntate: cuando arreglaste un error, ¿te dio gusto? Si fue así, seguí. Si no, no perdiste el tiempo: ya sabés pedirle y revisarle mejor las cosas a una IA.</p></div></div>
+<div class="sigue"><a class="boton p" href="https://www.youtube.com/@bitabitseguro">Más videos en Bit a Bit Seguro</a></div></section>
+</main>
+<footer><p><b>Hecho por <a href="https://www.youtube.com/@bitabitseguro">Bit a Bit Seguro</a></b>, con ayuda de Claude, de Anthropic. Es el complemento de nuestro video «Programador 2027». Patitas, las mascotas y las personas son inventadas.</p>
+<p>Tu código se ejecuta solo en tu navegador. Esta página no usa cookies ni recoge tus datos: el avance queda guardado en tu equipo. <a href="https://github.com/Bitabitseguro/programar-desde-cero">Ver el código</a> · <button id="borra" type="button">Borrar mi avance</button></p></footer>
+</div><script src="practica.js"></script></body></html>
