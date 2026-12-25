@@ -4,7 +4,7 @@ Ejercicios interactivos y gratis para aprender a programar, sin instalar nada. *
 
 ![Bit junto a cinco banderas: leer, pedir, comprobar, bases y real](img/portada.jpg)
 
-Es el complemento del video «Programador 2027» de [Bit a Bit Seguro](https://www.youtube.com/@bitabitseguro). Son 16 ejercicios:
+Es el complemento del video [«Programador 2027»](https://youtu.be/TXaikRWw1Dc) de [Bit a Bit Seguro](https://www.youtube.com/@bitabitseguro). Son 16 ejercicios:
 
 - **Las bases:** ordenar un programa y qué es un lenguaje
 - **Leer:** datos, `if`, los signos `=`, `==` y `===`, `for` y funciones, escribiendo código que se ejecuta de verdad
